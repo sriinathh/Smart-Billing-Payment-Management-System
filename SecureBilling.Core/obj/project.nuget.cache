@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "CjjMraQE6t8=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\srinath\\Downloads\\Smart Billing & Payment Management System\\Smart Billing & Payment Management System\\SecureBilling.Core\\SecureBilling.Core.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\srinath\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.17\\microsoft.netcore.app.ref.8.0.17.nupkg.sha512",
+    "C:\\Users\\srinath\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.17\\microsoft.windowsdesktop.app.ref.8.0.17.nupkg.sha512",
+    "C:\\Users\\srinath\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.17\\microsoft.aspnetcore.app.ref.8.0.17.nupkg.sha512"
+  ],
+  "logs": []
+}

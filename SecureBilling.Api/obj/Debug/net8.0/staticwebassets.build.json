@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "qTB47KWQ2ExSxwyHInnsFdLueEjPaGTbsKYc3ugLo0I=",
+  "Source": "SecureBilling.Api",
+  "BasePath": "_content/SecureBilling.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

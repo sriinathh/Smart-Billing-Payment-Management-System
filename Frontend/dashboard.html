@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CloudBilling</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body style="display: block; opacity: 0; transition: opacity 0.3s ease;">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2
+                style="margin-bottom: 40px; font-weight: 700; background: linear-gradient(to right, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                CloudBilling</h2>
+            <nav>
+                <div id="nav-user" class="hidden">
+                    <p class="nav-label">USER MENU</p>
+                    <a href="#" class="nav-link active" onclick="showSection('user-dashboard')">Dashboard Overview</a>
+                    <a href="#" class="nav-link" onclick="showSection('my-bills')">My Bills & Invoices</a>
+                    <a href="#" class="nav-link" onclick="showSection('payment-history')">Payment Records</a>
+                    <a href="#" class="nav-link" onclick="showSection('profile')">Account Profile</a>
+                </div>
+                <div id="nav-admin" class="hidden" style="margin-top: 20px;">
+                    <p class="nav-label">ADMINISTRATION</p>
+                    <a href="#" class="nav-link" onclick="showSection('admin-dashboard')">System Stats</a>
+                    <a href="#" class="nav-link" onclick="showSection('admin-bills')">Manage All Invoices</a>
+                    <a href="#" class="nav-link" onclick="showSection('admin-audit')">Security Audit Logs</a>
+                    <a href="#" class="nav-link" onclick="showSection('admin-reports')">Revenue Analytics</a>
+                </div>
+            </nav>
+            <div style="position: absolute; bottom: 30px; width: 200px;">
+                <button class="btn btn-outline" style="width: 100%; text-align: left; border-color: rgba(0,0,0,0.1);"
+                    onclick="logout()">Sign Out</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <div>
+                    <h1 id="welcome-text" style="font-size: 1.5rem; font-weight: 700;">Hello, User</h1>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;" id="user-role-badge">Loading account
+                        details...</p>
+                </div>
+                <div id="header-actions">
+                    <button class="btn btn-primary" id="admin-create-btn" style="display:none;"
+                        onclick="showSection('admin-create')">+ New Invoice</button>
+                </div>
+            </header>
+
+            <!-- SECTION: User Dashboard -->
+            <section id="user-dashboard-section" class="section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Bills</span>
+                        <h2 id="stat-total-bills">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Pending Amount</span>
+                        <h2 id="stat-pending-amt">$0.00</h2>
+                    </div>
+                    <div class="stat-card primary">
+                        <span class="stat-label">Total Paid</span>
+                        <h2 id="stat-total-paid">$0.00</h2>
+                    </div>
+                </div>
+                <div class="card" style="margin-top: 30px;">
+                    <h3>Recent Notifications</h3>
+                    <p style="color: var(--text-muted); margin-top: 10px;">No new alerts at this time.</p>
+                </div>
+            </section>
+
+            <!-- SECTION: My Bills -->
+            <section id="my-bills-section" class="section hidden">
+                <div class="card">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3>Active Invoices</h3>
+                        <div class="filters">
+                            <select id="bill-filter" class="form-input" style="width: 150px; padding: 5px;">
+                                <option value="all">All Status</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Paid">Paid</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>INV ID</th>
+                                    <th>Amount</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="my-bills-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Payment History -->
+            <section id="payment-history-section" class="section hidden">
+                <div class="card">
+                    <h3>Transaction History</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>TXN ID</th>
+                                    <th>Amount Paid</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Receipt</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Profile -->
+            <section id="profile-section" class="section hidden">
+                <div class="card" style="max-width: 600px;">
+                    <h3>Account Profile</h3>
+                    <form id="profile-form" style="margin-top: 20px;">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="profile-name" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="profile-email" class="form-input" disabled>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                    <hr style="margin: 30px 0; opacity: 0.1;">
+                    <h3>Security</h3>
+                    <form id="password-form">
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input type="password" id="current-pass" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" id="new-pass" class="form-input">
+                        </div>
+                        <button type="submit" class="btn btn-outline">Change Password</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SECTION: Admin Dashboard -->
+            <section id="admin-dashboard-section" class="section hidden">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Users</span>
+                        <h2 id="admin-stat-users">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Total Revenue</span>
+                        <h2 id="admin-stat-revenue">$0.00</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Active Invoices</span>
+                        <h2 id="admin-stat-bills">0</h2>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Admin Audit Logs -->
+            <section id="admin-audit-section" class="section hidden">
+                <div class="card">
+                    <h3>Security Audit Logs</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Log ID</th>
+                                    <th>Timestamp</th>
+                                    <th>Action</th>
+                                    <th>IP Address</th>
+                                    <th>User ID</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Admin Reports -->
+            <section id="admin-reports-section" class="section hidden">
+                <div class="card">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3>Financial Reports</h3>
+                        <button class="btn btn-outline" onclick="exportReports()">Download CSV</button>
+                    </div>
+                    <div class="table-container" id="reports-container">
+                        <!-- Dynamic reports go here -->
+                        <p>Loading transaction data...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Admin Create Bill -->
+            <section id="admin-create-section" class="section hidden">
+                <div class="card" style="max-width: 500px;">
+                    <h3>Issue New Invoice</h3>
+                    <form id="create-bill-form" style="margin-top:20px;">
+                        <div class="form-group">
+                            <label>User ID</label>
+                            <input type="number" id="bill-userId" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount (USD)</label>
+                            <input type="number" step="0.01" id="bill-amount" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Due Date</label>
+                            <input type="date" id="bill-date" class="form-input" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Generate Invoice</button>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

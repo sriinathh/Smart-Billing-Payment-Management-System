@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudBilling | Enterprise Payment Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.4);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at top, #1e293b, var(--bg-dark));
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 100px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary);
+            box-shadow: 0 0 30px var(--primary-glow);
+        }
+
+        .nav-landing {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav-landing">
+        <div class="logo">CloudBilling</div>
+        <div>
+            <a href="/" class="btn btn-outline"
+                style="margin-right:15px; border-color: rgba(255,255,255,0.2); color:white; text-decoration:none; padding: 10px 25px; border-radius: 50px; border: 1px solid;">Overview</a>
+            <a href="/" class="btn btn-primary"
+                style="text-decoration:none; padding: 10px 25px; border-radius: 50px;">Get Started</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1 class="animate-up">Secure Billing. <br><span style="color: var(--primary)">Simplified Payments.</span></h1>
+        <p class="animate-up" style="animation-delay: 0.1s">Modernize your invoice management with enterprise-grade
+            security, real-time analytics, and automated workflows.</p>
+        <div class="animate-up" style="animation-delay: 0.2s">
+            <a href="/" class="btn btn-primary"
+                style="padding: 15px 40px; font-size: 1.1rem; border-radius: 50px; text-decoration:none;">Get Started
+                Now</a>
+        </div>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3 style="margin-bottom:15px; color: var(--primary);">Real-time Tracking</h3>
+            <p style="color: #94a3b8;">Monitor all your bills and payments with live dashboard updates and status
+                tracking.</p>
+        </div>
+        <div class="feature-card">
+            <h3 style="margin-bottom:15px; color: var(--primary);">Security First</h3>
+            <p style="color: #94a3b8;">JWT authentication, BCrypt hashing, and TLS encryption ensure your data is always
+                safe.</p>
+        </div>
+        <div class="feature-card">
+            <h3 style="margin-bottom:15px; color: var(--primary);">Audit Readiness</h3>
+            <p style="color: #94a3b8;">Complete trail of every action with detailed audit logs for compliance and
+                transparency.</p>
+        </div>
+    </div>
+
+    <footer style="padding: 50px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); color: #64748b;">
+        <p>&copy; 2026 CloudBilling Inc. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>

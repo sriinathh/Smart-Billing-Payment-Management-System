@@ -1,0 +1,22 @@
+C:\Users\Arpitha Medharametla\Downloads\Projects\Smart Billing & Payment Management System\SecureBilling.Core\bin\Debug\net8.0\SecureBilling.Core.deps.json
+C:\Users\Arpitha Medharametla\Downloads\Projects\Smart Billing & Payment Management System\SecureBilling.Core\bin\Debug\net8.0\SecureBilling.Core.dll
+C:\Users\Arpitha Medharametla\Downloads\Projects\Smart Billing & Payment Management System\SecureBilling.Core\bin\Debug\net8.0\SecureBilling.Core.pdb
+C:\Users\Arpitha Medharametla\Downloads\Projects\Smart Billing & Payment Management System\SecureBilling.Core\obj\Debug\net8.0\SecureBilling.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Arpitha Medharametla\Downloads\Projects\Smart Billing & Payment Management System\SecureBilling.Core\obj\Debug\net8.0\SecureBilling.Core.AssemblyInfoInputs.cache
+C:\Users\Arpitha Medharametla\Downloads\Projects\Smart Billing & Payment Management System\SecureBilling.Core\obj\Debug\net8.0\SecureBilling.Core.AssemblyInfo.cs
+C:\Users\Arpitha Medharametla\Downloads\Projects\Smart Billing & Payment Management System\SecureBilling.Core\obj\Debug\net8.0\SecureBilling.Core.csproj.CoreCompileInputs.cache
+C:\Users\Arpitha Medharametla\Downloads\Projects\Smart Billing & Payment Management System\SecureBilling.Core\obj\Debug\net8.0\SecureBilling.Core.dll
+C:\Users\Arpitha Medharametla\Downloads\Projects\Smart Billing & Payment Management System\SecureBilling.Core\obj\Debug\net8.0\refint\SecureBilling.Core.dll
+C:\Users\Arpitha Medharametla\Downloads\Projects\Smart Billing & Payment Management System\SecureBilling.Core\obj\Debug\net8.0\SecureBilling.Core.pdb
+C:\Users\Arpitha Medharametla\Downloads\Projects\Smart Billing & Payment Management System\SecureBilling.Core\obj\Debug\net8.0\ref\SecureBilling.Core.dll
+C:\Users\srinath\Downloads\Smart Billing & Payment Management System\Smart Billing & Payment Management System\SecureBilling.Core\bin\Debug\net8.0\SecureBilling.Core.deps.json
+C:\Users\srinath\Downloads\Smart Billing & Payment Management System\Smart Billing & Payment Management System\SecureBilling.Core\bin\Debug\net8.0\SecureBilling.Core.dll
+C:\Users\srinath\Downloads\Smart Billing & Payment Management System\Smart Billing & Payment Management System\SecureBilling.Core\bin\Debug\net8.0\SecureBilling.Core.pdb
+C:\Users\srinath\Downloads\Smart Billing & Payment Management System\Smart Billing & Payment Management System\SecureBilling.Core\obj\Debug\net8.0\SecureBilling.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\srinath\Downloads\Smart Billing & Payment Management System\Smart Billing & Payment Management System\SecureBilling.Core\obj\Debug\net8.0\SecureBilling.Core.AssemblyInfoInputs.cache
+C:\Users\srinath\Downloads\Smart Billing & Payment Management System\Smart Billing & Payment Management System\SecureBilling.Core\obj\Debug\net8.0\SecureBilling.Core.AssemblyInfo.cs
+C:\Users\srinath\Downloads\Smart Billing & Payment Management System\Smart Billing & Payment Management System\SecureBilling.Core\obj\Debug\net8.0\SecureBilling.Core.csproj.CoreCompileInputs.cache
+C:\Users\srinath\Downloads\Smart Billing & Payment Management System\Smart Billing & Payment Management System\SecureBilling.Core\obj\Debug\net8.0\SecureBilling.Core.dll
+C:\Users\srinath\Downloads\Smart Billing & Payment Management System\Smart Billing & Payment Management System\SecureBilling.Core\obj\Debug\net8.0\refint\SecureBilling.Core.dll
+C:\Users\srinath\Downloads\Smart Billing & Payment Management System\Smart Billing & Payment Management System\SecureBilling.Core\obj\Debug\net8.0\SecureBilling.Core.pdb
+C:\Users\srinath\Downloads\Smart Billing & Payment Management System\Smart Billing & Payment Management System\SecureBilling.Core\obj\Debug\net8.0\ref\SecureBilling.Core.dll

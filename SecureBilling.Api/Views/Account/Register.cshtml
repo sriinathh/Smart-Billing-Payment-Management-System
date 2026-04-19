@@ -1,0 +1,197 @@
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-container">
+    <div class="auth-card register-card">
+        <div class="auth-header">
+            <h1 class="auth-title">Create Account</h1>
+            <p class="auth-subtitle">Join thousands of teams managing payments effortlessly</p>
+        </div>
+
+        <form id="register-form" class="auth-form">
+            <div class="form-group">
+                <label for="fullName" class="form-label">Full Name</label>
+                <div class="form-input-wrapper">
+                    <svg class="form-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <input type="text" id="fullName" name="fullName" class="form-input" placeholder="John Doe" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="form-label">Email Address</label>
+                <div class="form-input-wrapper">
+                    <svg class="form-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="name@example.com" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <div class="form-input-wrapper">
+                    <svg class="form-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="••••••••" minlength="6" required>
+                    <button type="button" class="form-toggle-password" onclick="togglePasswordVisibility('password')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <div class="form-input-wrapper">
+                    <svg class="form-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" placeholder="••••••••" minlength="6" required>
+                    <button type="button" class="form-toggle-password" onclick="togglePasswordVisibility('confirmPassword')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+                <small class="form-help" id="password-match"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="role" class="form-label">Account Type</label>
+                <select id="role" name="role" class="form-input select-input" required>
+                    <option value="">Select your role...</option>
+                    <option value="1">Individual User</option>
+                    <option value="0">Administrator</option>
+                </select>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="terms" required>
+                    <span>I agree to the <a href="#" class="link-text">Terms of Service</a> and <a href="#" class="link-text">Privacy Policy</a></span>
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg auth-submit">
+                <span class="btn-text">Create Account</span>
+                <svg class="btn-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>
+                </svg>
+            </button>
+
+            <div id="auth-message" class="auth-message"></div>
+        </form>
+
+        <div class="auth-divider">
+            <span>or sign up with</span>
+        </div>
+
+        <div class="social-login">
+            <button class="social-btn google-btn" title="Sign up with Google">
+                <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Google
+            </button>
+            <button class="social-btn microsoft-btn" title="Sign up with Microsoft">
+                <svg viewBox="0 0 24 24"><rect x="1" y="1" width="9" height="9" fill="currentColor"/><rect x="14" y="1" width="9" height="9" fill="currentColor"/><rect x="1" y="14" width="9" height="9" fill="currentColor"/><rect x="14" y="14" width="9" height="9" fill="currentColor"/></svg>
+                Microsoft
+            </button>
+        </div>
+
+        <div class="auth-footer">
+            <p>Already have an account? <a href="/Account/Login" class="link-primary">Sign in here</a></p>
+        </div>
+    </div>
+
+    <div class="auth-illustration">
+        <div class="illustration-content">
+            <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" class="auth-svg">
+                <defs>
+                    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:0.8" />
+                        <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:0.8" />
+                    </linearGradient>
+                </defs>
+                <rect x="20" y="60" width="260" height="180" rx="20" fill="url(#grad2)" opacity="0.9"/>
+                <g transform="translate(50, 100)">
+                    <circle cx="30" cy="30" r="20" fill="#fff" opacity="0.3"/>
+                    <circle cx="150" cy="40" r="25" fill="#fff" opacity="0.2"/>
+                    <rect x="20" y="80" width="180" height="60" rx="10" fill="#fff" opacity="0.1"/>
+                </g>
+                <circle cx="100" cy="320" r="35" fill="#06b6d4" opacity="0.2"/>
+                <circle cx="220" cy="300" r="30" fill="#7c3aed" opacity="0.2"/>
+            </svg>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function togglePasswordVisibility(fieldId) {
+            const input = document.getElementById(fieldId);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        // Real-time password match validation
+        document.getElementById('confirmPassword').addEventListener('input', (e) => {
+            const pwd = document.getElementById('password').value;
+            const confirmpwd = e.target.value;
+            const matchEl = document.getElementById('password-match');
+            
+            if (pwd && confirmpwd) {
+                matchEl.textContent = pwd === confirmpwd ? '✓ Passwords match' : '✗ Passwords do not match';
+                matchEl.style.color = pwd === confirmpwd ? '#10b981' : '#ef4444';
+            }
+        });
+
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const role = parseInt(document.getElementById('role').value);
+            const msgEl = document.getElementById('auth-message');
+            const submitBtn = document.querySelector('.auth-submit');
+
+            if (password !== confirmPassword) {
+                msgEl.textContent = 'Passwords do not match.';
+                msgEl.className = 'auth-message error';
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.classList.add('loading');
+
+            try {
+                const response = await fetch('/api/v1/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fullName, email, password, role })
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    localStorage.setItem('token', data.token);
+                    msgEl.textContent = 'Account created! Redirecting...';
+                    msgEl.className = 'auth-message success';
+                    setTimeout(() => window.location.href = '/Dashboard', 1500);
+                } else {
+                    msgEl.textContent = data.message || 'Registration failed. Please try again.';
+                    msgEl.className = 'auth-message error';
+                }
+            } catch (err) {
+                msgEl.textContent = 'Connection error. Please try again.';
+                msgEl.className = 'auth-message error';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('loading');
+            }
+        });
+    </script>
+}
